@@ -514,7 +514,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="trial-row">
-          <h2>Coba QR Code — gratis 1x</h2>
+          <h2 id="trialTitle">Coba QR Code — gratis 1x</h2>
           <span class="trial-badge" id="trialBadge">Coba gratis: QR Code 1x</span>
         </div>
         <p>Setiap pengunjung dapat <b>1x coba gratis khusus QR Code &amp; Barcode</b>. Isi link/teks atau kode produk, klik “Buat kodenya”, dan hasilnya bisa kamu unduh sekali. Sesudah itu QR ikut terkunci. Lima alat lainnya — Invoice, CV, Kompres Gambar, Hitung Gaji, dan Hitung Ongkir — tidak bisa dicoba gratis; klik tab-nya untuk melihat harga dan membelinya. Semua diproses di browser kamu sendiri — file dan data tidak dikirim ke mana-mana.</p>
@@ -1253,6 +1253,9 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
     document.querySelectorAll(".panel").forEach(function(p){
       p.classList.toggle("active", p.id === "panel-" + name);
     });
+    var titles = {qr:"Coba QR Code — gratis 1x", invoice:"Invoice & Kwitansi Otomatis", cv:"Pembuat CV Tinggal Isi", gambar:"Kompres & Ubah Format Gambar", gaji:"Kalkulator Gaji", ongkir:"Kalkulator Ongkir"};
+    var tt = document.getElementById("trialTitle");
+    if (tt && titles[name]) tt.textContent = titles[name];
     refreshLock();
   }
   document.querySelectorAll(".tab").forEach(function(t){
@@ -1461,6 +1464,9 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
     showBeliBanner("<span>" + esc(ownedMsg) + "</span>"
       + "<a class='btn small yellow' href='#coba'>Buka alatnya \u2193</a>", false);
   }
+  /* Anchor #panel-<alat> langsung membuka tab alat itu (mis. rute /produk/pembuat-cv) */
+  var hashTab = (location.hash || "").replace("#panel-", "");
+  if (["qr","invoice","cv","gambar","gaji","ongkir"].indexOf(hashTab) >= 0) switchTab(hashTab);
   /* ---------- QR & barcode ---------- */
   var codeMode = "qr";
   function setCodeMode(mode){
