@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
 <link rel="apple-touch-icon" href="/favicon-192.png" />
-<meta name="description" content="WokTools — toko alat web: QR Code, Invoice, CV, Kompres Gambar, Kalkulator Gaji & Ongkir. Berjalan lokal di browser." />
+<meta name="description" content="WokTools — toko alat web: QR Code, Invoice, CV, Kompres Gambar, Hapus Background, Kalkulator Gaji & Ongkir. Berjalan lokal di browser." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="WokTools" />
 <meta property="og:title" content="WokTools — Toko Alat Web" />
@@ -186,7 +186,7 @@
 
   /* ---------- workspace ---------- */
   .workspace{background:var(--card);border:2px solid var(--line);border-radius:24px;box-shadow:8px 8px 0 var(--line);overflow:hidden}
-  .tabs{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:2px solid var(--line)}
+  .tabs{display:grid;grid-template-columns:repeat(7,1fr);border-bottom:2px solid var(--line)}
   .tab{
     background:transparent;border:0;border-right:1.5px solid var(--soft);padding:16px 8px;
     font-weight:700;font-size:.92rem;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:4.4rem;
@@ -196,11 +196,56 @@
   .tab[aria-selected="true"]{background:var(--yellow);color:#171410}
   .tab[aria-selected="true"] svg{opacity:1}
   @media (max-width:760px){
-    .tabs{grid-template-columns:repeat(3,1fr)}
+    .tabs{grid-template-columns:repeat(4,1fr)}
     .tab{border-bottom:1.5px solid var(--soft)}
-    .tab:nth-child(3n){border-right:0}
-    .tab:nth-child(n+4){border-bottom:0}
+    .tab:nth-child(4n){border-right:0}
+    .tab:nth-child(n+5){border-bottom:0}
   }
+
+  /* ---------- panel Hapus Background (adaptasi v9, prefix hb-) ---------- */
+  #panel-hapus-background{--hb-line:var(--soft);--hb-drop:var(--bg);--hb-checker-a:#d8d8d2;--hb-checker-b:#f2f2ee;--hb-ok:#1c7c3c;--hb-err:#b3261e}
+  @media (prefers-color-scheme: dark){#panel-hapus-background{--hb-checker-a:#3a3a36;--hb-checker-b:#262624;--hb-ok:#5fce82;--hb-err:#ff8a80}}
+  #panel-hapus-background .hb-card{border:1.5px solid var(--hb-line);border-radius:16px;padding:16px}
+  #panel-hapus-background .hb-drop{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border:2px dashed var(--hb-line);border-radius:16px;background:var(--hb-drop);padding:34px 18px;cursor:pointer;min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+  #panel-hapus-background .hb-drop:active{border-color:var(--yellow);background:var(--card)}
+  #panel-hapus-background .hb-file-hidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+  #panel-hapus-background .hb-btn-label{display:inline-flex;align-items:center;justify-content:center;font-weight:700;border-radius:12px;border:1.5px solid var(--hb-line);background:var(--card);color:var(--ink);padding:12px 18px;min-height:48px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+  #panel-hapus-background button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  #panel-hapus-background .hb-drop:hover,#panel-hapus-background .hb-drop.over{border-color:var(--yellow)}
+  #panel-hapus-background .hb-drop .hb-big{font-size:17px;font-weight:700}
+  #panel-hapus-background .hb-drop .hb-small{font-size:13px;color:var(--muted);line-height:1.5}
+  #panel-hapus-background .hb-drop svg{width:40px;height:40px;stroke:var(--ink)}
+  #panel-hapus-background .hb-drop:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+  #hb-status{margin:16px 2px 0;min-height:1.5em;font-weight:600;line-height:1.5}
+  #hb-status.ok{color:var(--hb-ok)} #hb-status.err{color:var(--hb-err)}
+  #panel-hapus-background .hb-bar{height:8px;border-radius:99px;background:var(--hb-line);overflow:hidden;margin-top:8px;display:none}
+  #panel-hapus-background .hb-bar.on{display:block}
+  #panel-hapus-background .hb-bar i{display:block;height:100%;width:0;background:var(--yellow);border-radius:99px;transition:width .2s}
+  #panel-hapus-background .hb-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  #panel-hapus-background .hb-actions button,#panel-hapus-background .hb-swatch{font:inherit;font-weight:700;border-radius:12px;border:1.5px solid var(--hb-line);background:var(--card);color:var(--ink);padding:12px 18px;min-height:48px;cursor:pointer}
+  #panel-hapus-background button.hb-primary{background:var(--yellow);color:#171410;border-color:transparent;flex:1 1 200px}
+  #panel-hapus-background button:disabled{opacity:.45;cursor:not-allowed}
+  #panel-hapus-background .hb-bgrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+  #panel-hapus-background .hb-bgrow .hb-lbl{font-weight:700;margin-right:2px}
+  #panel-hapus-background .hb-swatch{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;min-height:44px}
+  #panel-hapus-background .hb-swatch .hb-dot{width:20px;height:20px;border-radius:50%;border:1px solid var(--hb-line);flex:none}
+  #panel-hapus-background .hb-dot.hb-trans{background:repeating-conic-gradient(var(--hb-checker-a) 0% 25%,var(--hb-checker-b) 0% 50%) 0 0/10px 10px}
+  #panel-hapus-background .hb-swatch[aria-pressed="true"]{outline:3px solid var(--yellow);outline-offset:1px}
+  #panel-hapus-background .hb-custom{display:inline-flex;align-items:center;gap:8px;font-weight:700;min-height:44px;padding:6px 4px;cursor:pointer}
+  #panel-hapus-background .hb-custom input[type="color"]{width:44px;height:44px;border:1px solid var(--hb-line);border-radius:10px;padding:2px;background:var(--card);cursor:pointer}
+  #panel-hapus-background .hb-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:20px}
+  @media (min-width:680px){#panel-hapus-background .hb-grid{grid-template-columns:1fr 1fr}}
+  #panel-hapus-background figure{margin:0}
+  #panel-hapus-background figcaption{font-weight:700;margin-bottom:8px}
+  #panel-hapus-background .hb-frame{border:1px solid var(--hb-line);border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:180px;background:repeating-conic-gradient(var(--hb-checker-a) 0% 25%,var(--hb-checker-b) 0% 50%) 0 0/24px 24px}
+  #panel-hapus-background .hb-frame.hb-plain{background:var(--card)}
+  #panel-hapus-background .hb-frame img,#panel-hapus-background .hb-frame canvas{max-width:100%;height:auto;display:block}
+  #panel-hapus-background .hb-empty{color:var(--muted);font-size:14px;padding:36px 16px;text-align:center;line-height:1.6}
+  #hb-hasil{-webkit-touch-callout:none}
+  #panel-hapus-background .hb-savebox{margin-top:20px}
+  #panel-hapus-background .hb-savebox .hb-hint{font-size:14px;color:var(--muted);line-height:1.6;margin:8px 2px 0}
+  #hb-hasilImg{-webkit-touch-callout:default}
+  #panel-hapus-background [hidden]{display:none !important}
   .panel{padding:30px;display:none}
   .panel.active{display:block}
   @media (max-width:620px){ .panel{padding:22px 18px} }
@@ -445,9 +490,9 @@
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="badge">🔥 6 alat, satu toko, langsung kepakai</span>
+        <span class="badge">🔥 7 alat, satu toko, langsung kepakai</span>
         <h1>Alat web buat kerjaan <span class="hl">beres</span>, tanpa ribet.</h1>
-        <p class="lede">Bikin QR code, invoice, CV, kompres gambar, sampai hitung gaji &amp; ongkir — semua dari browser HP atau laptop kamu. <b>Coba gratis QR Code &amp; Barcode 1x</b> di halaman ini. Lima alat lainnya terkunci — beli satuan, borong semua, atau langganan bulanan, terserah kamu.</p>
+        <p class="lede">Bikin QR code, invoice, CV, kompres gambar, hapus background foto, sampai hitung gaji &amp; ongkir — semua dari browser HP atau laptop kamu. <b>Coba gratis QR Code &amp; Barcode 1x</b> dan <b>Hapus Background 1 foto</b> di halaman ini. Alat lainnya terkunci — beli satuan, borong semua, atau langganan bulanan, terserah kamu.</p>
         <div class="cta-row">
           <a class="btn primary" href="#coba">Coba QR Code gratis 1x
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -503,7 +548,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Katalog alatnya</h2>
-        <p>Enam alat yang paling sering kepakai buat jualan, kerja, dan urusan admin. Yang bisa dicoba gratis hanya QR Code &amp; Barcode, 1x per pengunjung. Invoice, CV, Kompres Gambar, Hitung Gaji, dan Hitung Ongkir langsung terkunci — beli untuk membukanya. Yang dijual adalah akses penuhnya: tanpa batas, hasil bersih tanpa watermark, dan update selamanya.</p>
+        <p>Tujuh alat yang paling sering kepakai buat jualan, kerja, dan urusan admin. Yang bisa dicoba gratis: QR Code &amp; Barcode 1x dan Hapus Background 1 foto per pengunjung. Invoice, CV, Kompres Gambar, Hitung Gaji, dan Hitung Ongkir langsung terkunci — beli untuk membukanya. Yang dijual adalah akses penuhnya: tanpa batas, hasil bersih tanpa watermark, dan update selamanya.</p>
       </div>
       <div class="grid" id="catalogGrid"></div>
     </div>
@@ -517,7 +562,7 @@
           <h2 id="trialTitle">Coba QR Code — gratis 1x</h2>
           <span class="trial-badge" id="trialBadge">Coba gratis: QR Code 1x</span>
         </div>
-        <p>Setiap pengunjung dapat <b>1x coba gratis khusus QR Code &amp; Barcode</b>. Isi link/teks atau kode produk, klik “Buat kodenya”, dan hasilnya bisa kamu unduh sekali. Sesudah itu QR ikut terkunci. Lima alat lainnya — Invoice, CV, Kompres Gambar, Hitung Gaji, dan Hitung Ongkir — tidak bisa dicoba gratis; klik tab-nya untuk melihat harga dan membelinya. Semua diproses di browser kamu sendiri — file dan data tidak dikirim ke mana-mana.</p>
+        <p>Setiap pengunjung dapat <b>1x coba gratis QR Code &amp; Barcode</b> dan <b>1 foto gratis Hapus Background</b>. Sesudah jatahnya terpakai, alat itu ikut terkunci. Lima alat lainnya — Invoice, CV, Kompres Gambar, Hitung Gaji, dan Hitung Ongkir — tidak bisa dicoba gratis; klik tab-nya untuk melihat harga dan membelinya. Semua diproses di browser kamu sendiri — file dan data tidak dikirim ke mana-mana.</p>
       </div>
 
       <div class="workspace">
@@ -540,9 +585,12 @@
           <button class="tab" role="tab" data-tab="ongkir" aria-selected="false" type="button">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11v9H3zM14 11h4l3 3v3h-7z"/><circle cx="7" cy="19" r="1.8"/><circle cx="17" cy="19" r="1.8"/></svg>
             Hitung Ongkir 🔒</button>
+          <button class="tab" role="tab" data-tab="hapus-background" aria-selected="false" type="button">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
+            Hapus Background</button>
         </div>
 
-        <!-- LAYAR KUNCI (5 alat non-QR selalu terkunci; QR terkunci setelah coba gratis 1x terpakai) -->
+        <!-- LAYAR KUNCI (alat non-trial terkunci; QR & Hapus Background terkunci setelah coba gratis terpakai) -->
         <div class="trial-lock" id="trialLock">
           <div class="lock-icon" aria-hidden="true">
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.6" fill="currentColor" stroke="none"/></svg>
@@ -858,6 +906,84 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
             </div>
           </div>
         </div>
+
+        <!-- PANEL HAPUS BACKGROUND -->
+        <div class="panel" id="panel-hapus-background">
+          <h3>Hapus Background Foto — gratis coba 1 foto</h3>
+          <p class="sub">Pilih foto, background-nya hilang, lalu simpan sebagai PNG transparan — atau ganti background merah / biru / putih buat pas foto. Foto diproses langsung di perangkat kamu, tidak dikirim ke server. Gratis 1 foto, sesudah itu terkunci — buka dengan beli satuan Rp29.000, paket Borong, atau Langganan.</p>
+  <div class="hb-card">
+    <input type="file" id="hb-file" class="hb-file-hidden" accept="image/*">
+    <label class="hb-drop" id="hb-drop" for="hb-file" tabindex="0" aria-label="Pilih foto">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/>
+        <path d="m21 15-4.5-4.5L6 21"/>
+      </svg>
+      <span class="hb-big" id="hb-dropBig">Ketuk buat pilih foto</span>
+      <span class="hb-small">atau seret foto ke sini · JPG / PNG / WebP · maks 25 MB<br>
+      hasil maks 2048 px sisi terpanjang</span>
+    </label>
+
+    <p id="hb-status" role="status" aria-live="polite">Ketuk kotak di atas buat pilih foto dulu.</p>
+    <div class="hb-bar" id="hb-bar"><i id="hb-barFill"></i></div>
+
+    <div class="hb-actions">
+      <button type="button" class="hb-primary" id="hb-proses">Hapus Background</button>
+      <button type="button" id="hb-unduh" disabled>Simpan PNG</button>
+      <label class="hb-btn-label" id="hb-ganti" for="hb-file" hidden>Ganti Foto</label>
+    </div>
+
+    <div class="hb-bgrow" id="hb-bgrow" hidden>
+      <span class="hb-lbl">Background:</span>
+      <button type="button" class="hb-swatch" data-bg="" aria-pressed="true"><span class="hb-dot hb-trans"></span>Transparan</button>
+      <button type="button" class="hb-swatch" data-bg="#d32f2f" aria-pressed="false"><span class="hb-dot" style="background:#d32f2f"></span>Merah</button>
+      <button type="button" class="hb-swatch" data-bg="#1565c0" aria-pressed="false"><span class="hb-dot" style="background:#1565c0"></span>Biru</button>
+      <button type="button" class="hb-swatch" data-bg="#ffffff" aria-pressed="false"><span class="hb-dot" style="background:#ffffff"></span>Putih</button>
+      <label class="hb-custom">Warna lain
+        <input type="color" id="hb-customColor" value="#2e7d32" aria-label="Pilih warna background lain">
+      </label>
+    </div>
+
+    <div class="hb-bgrow" id="hb-editrow" hidden>
+      <span class="hb-lbl">Rapikan:</span>
+      <button type="button" class="hb-swatch" id="hb-modeNone" aria-pressed="true">Geser</button>
+      <button type="button" class="hb-swatch" id="hb-modeRestore" aria-pressed="false">Pulihkan</button>
+      <button type="button" class="hb-swatch" id="hb-modeErase" aria-pressed="false">Hapus</button>
+      <label class="hb-custom">Ukuran
+        <input type="range" id="hb-brushSize" min="10" max="120" value="40" style="width:90px">
+      </label>
+    </div>
+
+    <div class="hb-grid">
+      <figure>
+        <figcaption>Foto asli</figcaption>
+        <div class="hb-frame hb-plain" id="hb-origFrame">
+          <div class="hb-empty" id="hb-origEmpty">Belum ada foto dipilih.</div>
+          <img id="hb-origImg" alt="Foto asli yang kamu pilih" hidden>
+        </div>
+      </figure>
+      <figure>
+        <figcaption>Hasil</figcaption>
+        <div class="hb-frame" id="hb-resultFrame">
+          <div class="hb-empty" id="hb-resultEmpty">Hasilnya muncul di sini.<br>Kotak-kotak artinya transparan.</div>
+          <canvas id="hb-hasil" hidden></canvas>
+        </div>
+      </figure>
+    </div>
+
+    <figure class="hb-savebox" id="hb-savebox" hidden>
+      <figcaption>Simpan hasil</figcaption>
+      <div class="hb-frame">
+        <img id="hb-hasilImg" alt="Hasil hapus background, tekan lama untuk menyimpan">
+      </div>
+      <p class="hb-hint">Ketuk <b>Simpan PNG</b> di atas, lalu pilih simpan ke File / Foto.
+      Kalau menu simpan tidak muncul, <b>tekan lama gambar ini</b> lalu pilih
+      <b>Simpan gambar</b> / <b>Unduh gambar</b>.</p>
+    </figure>
+  </div>
+
+
+          <p class="note"><b>Catatan:</b> pertama kali dipakai, browser mengunduh model AI sekali (sekitar 26 MB), setelah itu tersimpan di cache perangkat kamu. Model ini paling rapi buat <b>foto orang</b> — pas foto, selfie, foto jualan yang ada orangnya. Kalau ada rambut atau bagian yang ikut terpotong, ketuk tombol <b>Pulihkan</b> lalu usap dengan jari. Dibuat dengan bantuan AI.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -866,7 +992,7 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
     <div class="wrap">
       <div class="sec-head">
         <h2>Harga yang masuk akal</h2>
-        <p>Coba gratis hanya QR Code &amp; Barcode 1x per pengunjung di halaman ini. Untuk lima alat lainnya — dan QR tanpa batas — pilih sekali bayar per alat, borong semua, atau langganan bulanan yang bisa berhenti kapan saja.</p>
+        <p>Coba gratis QR Code &amp; Barcode 1x dan Hapus Background 1 foto per pengunjung di halaman ini. Untuk alat lainnya — dan pemakaian tanpa batas — pilih sekali bayar per alat, borong semua, atau langganan bulanan yang bisa berhenti kapan saja.</p>
       </div>
       <div class="plans">
         <div class="plan">
@@ -884,11 +1010,11 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
         <div class="plan hot">
           <span class="pop-tag">PALING HEMAT</span>
           <h3>Borong Semua Alat</h3>
-          <p class="p-desc">Sekali bayar, keenam alat jadi milikmu selamanya. Paling hemat buat yang pakai tiap hari.</p>
+          <p class="p-desc">Sekali bayar, ketujuh alat jadi milikmu selamanya. Paling hemat buat yang pakai tiap hari.</p>
           <div class="p-price">Rp149.000</div>
           <div class="p-per">sekali bayar — bukan langganan</div>
           <ul>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Semua 6 alat, tanpa batas pemakaian</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Semua 7 alat, tanpa batas pemakaian</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Hasil bersih, resolusi penuh</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Update alat baru ikut kebagian</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Dipakai di HP &amp; laptop</li>
@@ -902,7 +1028,7 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
           <div class="p-price">Rp19.000</div>
           <div class="p-per">per bulan, berhenti kapan saja</div>
           <ul>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Semua 6 alat, tanpa batas pemakaian</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Semua 7 alat, tanpa batas pemakaian</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Hasil bersih, resolusi penuh</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tidak ada kontrak, tidak ada denda</li>
           </ul>
@@ -924,7 +1050,7 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
         <div class="step">
           <div class="n">1</div>
           <h3>Coba dulu QR Code-nya</h3>
-          <p>Pakai jatah coba gratis QR Code &amp; Barcode 1x di halaman ini. Lima alat lainnya terkunci, jadi lihat katalog dan harganya dulu sebelum membeli.</p>
+          <p>Pakai jatah coba gratis QR Code &amp; Barcode 1x dan Hapus Background 1 foto di halaman ini. Alat lainnya terkunci, jadi lihat katalog dan harganya dulu sebelum membeli.</p>
         </div>
         <div class="step">
           <div class="n">2</div>
@@ -995,7 +1121,7 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
       <div class="faq" id="kebijakan">
         <details>
           <summary>Syarat penggunaan<span class="plus">+</span></summary>
-          <p class="a">Akses alat mengikuti paket yang dibeli: alat satuan membuka alat itu saja, paket borong membuka keenam alat, langganan membuka semua alat selama 30 hari sejak link akses pertama dibuka, tanpa perpanjangan otomatis. Link akses bersifat pribadi untuk pembeli; hasil yang kamu buat dengan alat ini boleh kamu pakai untuk usaha dan keperluanmu sendiri. Angka gaji/ongkir adalah estimasi yang bisa kamu sesuaikan — untuk angka resmi ikuti slip gaji perusahaan dan tarif ekspedisi yang kamu pakai.</p>
+          <p class="a">Akses alat mengikuti paket yang dibeli: alat satuan membuka alat itu saja, paket borong membuka ketujuh alat, langganan membuka semua alat selama 30 hari sejak link akses pertama dibuka, tanpa perpanjangan otomatis. Link akses bersifat pribadi untuk pembeli; hasil yang kamu buat dengan alat ini boleh kamu pakai untuk usaha dan keperluanmu sendiri. Angka gaji/ongkir adalah estimasi yang bisa kamu sesuaikan — untuk angka resmi ikuti slip gaji perusahaan dan tarif ekspedisi yang kamu pakai.</p>
         </details>
         <details>
           <summary>Privasi<span class="plus">+</span></summary>
@@ -1121,16 +1247,20 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
       desc:"Estimasi ongkir dari berat asli vs volumetrik, per zona dan jenis layanan.",
       feats:["Berat volumetrik otomatis","Zona & layanan reguler–ekspres","Tarif per kg bisa diubah"],
       icon:'<path d="M3 8h11v9H3zM14 11h4l3 3v3h-7z"/><circle cx="7" cy="19" r="1.8"/><circle cx="17" cy="19" r="1.8"/>' },
-    { id:"bundle", lynk:"https://lynk.id/danisetiawan_9/086202688792/checkout", name:"Paket Borong — Semua 6 Alat", price:149000, sub:"sekali bayar, selamanya" },
+    { id:"hapus-background", lynk:"", tab:"hapus-background", name:"Hapus Background Foto", price:29000, color:"#D9F2E3",
+      desc:"Hapus background foto jadi PNG transparan, atau ganti merah/biru/putih buat pas foto. Gratis coba 1 foto. Termasuk paket Borong & Langganan.",
+      feats:["Gratis coba 1 foto, proses lokal di perangkat","Kuas Pulihkan/Hapus buat rapikan tepi","Simpan PNG transparan sekali ketuk"],
+      icon:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/>' },
+    { id:"bundle", lynk:"https://lynk.id/danisetiawan_9/086202688792/checkout", name:"Paket Borong — Semua 7 Alat", price:149000, sub:"sekali bayar, selamanya" },
     { id:"langganan", lynk:"https://lynk.id/danisetiawan_9/ez8j5j8ezkdk/checkout", name:"Langganan Bulanan — Semua Alat", price:19000, sub:"per bulan" }
   ];
   var byId = {};
   PRODUCTS.forEach(function(p){ byId[p.id] = p; });
 
   var checkSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
-  $("catalogGrid").innerHTML = PRODUCTS.slice(0,6).map(function(p){
+  $("catalogGrid").innerHTML = PRODUCTS.slice(0,7).map(function(p){
     return '<article class="tool-card">'
-      + (p.id === "qr" ? '<span class="pop-tag">COBA GRATIS 1X</span>' : p.pop ? '<span class="pop-tag">REKOMENDASI</span>' : '')
+      + ((p.id === "qr" || p.id === "hapus-background") ? '<span class="pop-tag">COBA GRATIS 1X</span>' : p.pop ? '<span class="pop-tag">REKOMENDASI</span>' : '')
       + '<div class="tool-icon" style="background:' + p.color + '">'
       +   '<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p.icon + '</svg></div>'
       + '<h3>' + esc(p.name) + '</h3><p>' + esc(p.desc) + '</p>'
@@ -1138,12 +1268,12 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
       + '<div class="card-foot"><div class="price-row"><span class="price">' + rp(p.price) + '</span>'
       + '<span class="price-note">sekali bayar, selamanya</span></div>'
       + '<div class="card-btns">'
-      +   '<button class="btn small" type="button" data-try="' + p.tab + '">' + (p.id === "qr" ? "Coba gratis 1x" : "🔒 Lihat alat ini") + '</button>'
+      +   '<button class="btn small" type="button" data-try="' + p.tab + '">' + ((p.id === "qr" || p.id === "hapus-background") ? "Coba gratis 1x" : "🔒 Lihat alat ini") + '</button>'
       +   '<button class="btn primary small" type="button" data-add="' + p.id + '">+ Keranjang</button>'
       + '</div></div></article>';
   }).join("");
 
-  var marqueeItems = ["QR CODE","BARCODE","INVOICE","KWITANSI","CV / RESUME","KOMPRES GAMBAR","HITUNG GAJI","HITUNG ONGKIR"];
+  var marqueeItems = ["QR CODE","BARCODE","INVOICE","KWITANSI","CV / RESUME","KOMPRES GAMBAR","HAPUS BACKGROUND","HITUNG GAJI","HITUNG ONGKIR"];
   var marqueeHTML = "<span>" + marqueeItems.map(function(s){ return esc(s) + " ✦"; }).join("</span><span>") + "</span>";
   $("marqueeTrack").innerHTML = marqueeHTML + marqueeHTML;
 
@@ -1168,7 +1298,7 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
     $("cartTotal").textContent = rp(total);
     $("orderText").style.display = "none";
   }
-  var TOOL_IDS = PRODUCTS.slice(0,6).map(function(p){ return p.id; });
+  var TOOL_IDS = PRODUCTS.slice(0,7).map(function(p){ return p.id; });
   function addToCart(id){
     if (cart.indexOf(id) !== -1){ openDrawer(); return; }
     var removed = [];
@@ -1253,7 +1383,7 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
     document.querySelectorAll(".panel").forEach(function(p){
       p.classList.toggle("active", p.id === "panel-" + name);
     });
-    var titles = {qr:"Coba QR Code — gratis 1x", invoice:"Invoice & Kwitansi Otomatis", cv:"Pembuat CV Tinggal Isi", gambar:"Kompres & Ubah Format Gambar", gaji:"Kalkulator Gaji", ongkir:"Kalkulator Ongkir"};
+    var titles = {qr:"Coba QR Code — gratis 1x", invoice:"Invoice & Kwitansi Otomatis", cv:"Pembuat CV Tinggal Isi", gambar:"Kompres & Ubah Format Gambar", gaji:"Kalkulator Gaji", ongkir:"Kalkulator Ongkir", "hapus-background":"Hapus Background Foto — gratis 1 foto"};
     var tt = document.getElementById("trialTitle");
     if (tt && titles[name]) tt.textContent = titles[name];
     refreshLock();
@@ -1264,21 +1394,26 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
 
   /* ---------- pembelian (?beli=...) & coba gratis ----------
      Link pengiriman tiap produk membuka alat yang dibeli:
-       ?beli=qr|invoice|cv|kompres|gaji|ongkir  -> satu alat, permanen
-       ?beli=bundel                             -> keenam alat, permanen
-       ?beli=langganan                          -> keenam alat, 30 hari sejak pertama dibuka
+       ?beli=qr|invoice|cv|kompres|gaji|ongkir|hapus-background -> satu alat, permanen
+       ?beli=bundel                             -> ketujuh alat, permanen
+       ?beli=langganan                          -> ketujuh alat, 30 hari sejak pertama dibuka
      Pembelian disimpan di localStorage (woktools_pembelian) supaya alat tetap
-     terbuka saat pembeli kembali. Yang belum membeli apa pun: hanya QR Code
-     & Barcode yang bisa dicoba gratis 1x, lima alat lain terkunci. */
+     terbuka saat pembeli kembali. Yang belum membeli apa pun: QR Code
+     & Barcode bisa dicoba gratis 1x dan Hapus Background gratis 1 foto
+     (jatah terhitung hanya setelah 1 foto berhasil diproses), alat lain terkunci. */
   var TRIAL_KEY = "woktools:coba-gratis-terpakai";
   var PURCHASE_KEY = "woktools_pembelian";
-  var ALL_TOOLS = ["qr", "invoice", "cv", "gambar", "gaji", "ongkir"];
-  var BELI_MAP = { qr:"qr", invoice:"invoice", cv:"cv", kompres:"gambar", gambar:"gambar", gaji:"gaji", ongkir:"ongkir" };
+  var ALL_TOOLS = ["qr", "invoice", "cv", "gambar", "gaji", "ongkir", "hapus-background"];
+  var BELI_MAP = { qr:"qr", invoice:"invoice", cv:"cv", kompres:"gambar", gambar:"gambar", gaji:"gaji", ongkir:"ongkir", "hapus-background":"hapus-background", hapusbackground:"hapus-background" };
   var TOOL_LABEL = {
     qr:"Pembuat QR Code & Barcode", invoice:"Invoice & Kwitansi", cv:"Pembuat CV",
-    gambar:"Kompres Gambar", gaji:"Kalkulator Gaji", ongkir:"Kalkulator Ongkir"
+    gambar:"Kompres Gambar", gaji:"Kalkulator Gaji", ongkir:"Kalkulator Ongkir", "hapus-background":"Hapus Background"
   };
   var SUB_DAYS = 30;
+  var HB_TRIAL_KEY = "woktools:coba-gratis-hapus-background-terpakai";
+  var hbTrialUsed = false;
+  var hbGrace = false; /* hasil foto gratis masih bisa dirapikan & disimpan di sesi ini */
+  try { hbTrialUsed = localStorage.getItem(HB_TRIAL_KEY) === "1"; } catch(e) { hbTrialUsed = false; }
   var trialUsed = false;
   var qrGrace = false; /* hasil QR/barcode dari jatah coba masih bisa diunduh di layar kunci */
   try { trialUsed = localStorage.getItem(TRIAL_KEY) === "1"; } catch(e) { trialUsed = false; }
@@ -1339,8 +1474,19 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
 
   function isToolLocked(name){
     if (isOwned(name)) return false; /* alat yang dibeli tidak kena kunci trial */
-    return name !== "qr" || trialUsed;
+    if (name === "qr") return trialUsed;
+    if (name === "hapus-background") return hbTrialUsed && !hbGrace;
+    return true;
   }
+  /* Dipanggil panel Hapus Background hanya setelah 1 foto berhasil diproses */
+  window.__woktoolsHbSukses = function(){
+    if (isOwned("hapus-background") || hbTrialUsed) return;
+    hbTrialUsed = true;
+    hbGrace = true; /* jangan kunci di tengah jalan: hasil gratis tetap bisa disimpan */
+    try { localStorage.setItem(HB_TRIAL_KEY, "1"); } catch(e) {}
+    updateTrialBadge();
+    updateOwnedUI();
+  };
   function updateTrialBadge(){
     var b = $("trialBadge");
     var n = ownedCount();
@@ -1350,12 +1496,12 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
         : "Semua alat sudah terbuka \u{1F389}";
       b.classList.remove("empty"); b.classList.add("owned");
     } else if (n > 0){
-      b.textContent = "Alat terbuka: " + n + " dari 6"
+      b.textContent = "Alat terbuka: " + n + " dari 7"
         + (!isOwned("qr") && !trialUsed ? " \u00B7 QR masih bisa dicoba gratis 1x" : "");
       b.classList.remove("empty"); b.classList.add("owned");
     } else {
-      b.textContent = trialUsed ? "Coba gratis QR Code: habis" : "Coba gratis: QR Code 1x";
-      b.classList.toggle("empty", trialUsed);
+      b.textContent = (trialUsed && hbTrialUsed) ? "Coba gratis: habis" : "Coba gratis: QR Code 1x + Hapus Background 1 foto";
+      b.classList.toggle("empty", trialUsed && hbTrialUsed);
       b.classList.remove("owned");
     }
   }
@@ -1370,12 +1516,12 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
       var label = t.getAttribute("data-label");
       t.childNodes.forEach(function(node){ if (node.nodeType === 3) node.textContent = ""; });
       t.appendChild(document.createTextNode(
-        " " + label + (isOwned(id) ? " \u2713" : (id === "qr" ? "" : " \u{1F512}"))));
+        " " + label + (isOwned(id) ? " \u2713" : ((id === "qr" && !trialUsed) || (id === "hapus-background" && !hbTrialUsed) ? "" : " \u{1F512}"))));
     });
     document.querySelectorAll("[data-try]").forEach(function(btn){
       var id = btn.getAttribute("data-try");
       btn.textContent = isOwned(id) ? "Buka alat ini \u2713"
-        : (id === "qr" ? "Coba gratis 1x" : "\u{1F512} Lihat alat ini");
+        : ((id === "qr" && !trialUsed) || (id === "hapus-background" && !hbTrialUsed) ? "Coba gratis 1x" : "\u{1F512} Lihat alat ini");
       var card = btn.closest(".tool-card");
       if (card){
         var note = card.querySelector(".price-note");
@@ -1385,7 +1531,7 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
   }
   function updateLockTool(name){
     var p = byId[name];
-    if (!p || !p.lynk) return;
+    if (!p) return;
     var expired = subExpired();
     $("lockRenew").hidden = !expired;
     if (expired){
@@ -1393,17 +1539,29 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
       $("lockDesc").textContent = "Langganan 30 harimu berakhir " + fmtTanggal(subEndTime())
         + ". Perpanjang langganan Rp19.000/bulan untuk membuka semua alat lagi, "
         + "beli alat ini sekali bayar selamanya, atau borong semua sekalian.";
+    } else if (name === "hapus-background") {
+      $("lockTitle").textContent = "Jatah gratis 1 foto sudah terpakai \u2014 beli untuk pakai lagi tanpa batas";
+      $("lockDesc").textContent = "Gratis 1 foto Hapus Background per pengunjung sudah terpakai. Sekali bayar Rp29.000, alat ini jadi milikmu selamanya \u2014 atau borong semua / langganan sekalian biar lebih hemat. Alat ini juga termasuk paket Borong dan Langganan.";
     } else if (name === "qr"){
       $("lockTitle").textContent = "Masa coba gratis QR Code sudah habis \u2014 beli untuk pakai lagi tanpa batas";
       $("lockDesc").textContent = "Jatah 1x coba gratis QR Code & Barcode per pengunjung sudah terpakai. Sekali bayar, alat ini jadi milikmu selamanya \u2014 atau borong semua sekalian biar lebih hemat.";
     } else {
       $("lockTitle").textContent = "Alat ini terkunci \u2014 beli untuk membukanya";
-      $("lockDesc").textContent = p.desc + " Coba gratis hanya untuk QR Code & Barcode 1x; alat ini tidak bisa dicoba gratis. Sekali bayar, jadi milikmu selamanya \u2014 atau borong semua sekalian biar lebih hemat.";
+      $("lockDesc").textContent = p.desc + " Coba gratis hanya QR Code & Barcode 1x dan Hapus Background 1 foto; alat ini tidak bisa dicoba gratis. Sekali bayar, jadi milikmu selamanya \u2014 atau borong semua sekalian biar lebih hemat.";
     }
     $("lockToolName").textContent = p.name + " \u2014 " + rp(p.price) + " sekali bayar, selamanya";
     var a = $("lockBuyTool");
-    a.href = p.lynk;
-    a.textContent = "Beli alat ini \u2014 " + rp(p.price);
+    if (p.lynk){
+      a.hidden = false;
+      a.href = p.lynk;
+      a.textContent = "Beli alat ini \u2014 " + rp(p.price);
+    } else {
+      /* Slot Lynk satuan belum ada: satuan lewat keranjang, atau Borong/Langganan */
+      a.hidden = false;
+      a.removeAttribute("target");
+      a.href = "#katalog";
+      a.textContent = "Beli satuan " + rp(p.price) + " lewat keranjang";
+    }
   }
   function refreshLock(){
     var locked = isToolLocked(currentTab);
@@ -1440,7 +1598,7 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
   if (justBoughtBundle || justBoughtSub || justBoughtLabels.length){
     var beliMsg;
     if (justBoughtBundle){
-      beliMsg = "Terima kasih! Semua alat (keenamnya) sudah terbuka \u2014 selamat memakai.";
+      beliMsg = "Terima kasih! Semua alat (ketujuhnya) sudah terbuka \u2014 selamat memakai.";
     } else if (justBoughtSub){
       beliMsg = "Terima kasih! Semua alat sudah terbuka selama 30 hari, sampai "
         + fmtTanggal(subEndTime()) + " \u2014 selamat memakai.";
@@ -1466,7 +1624,7 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
   }
   /* Anchor #panel-<alat> langsung membuka tab alat itu (mis. rute /produk/pembuat-cv) */
   var hashTab = (location.hash || "").replace("#panel-", "");
-  if (["qr","invoice","cv","gambar","gaji","ongkir"].indexOf(hashTab) >= 0) switchTab(hashTab);
+  if (ALL_TOOLS.indexOf(hashTab) >= 0) switchTab(hashTab);
   /* ---------- QR & barcode ---------- */
   var codeMode = "qr";
   function setCodeMode(mode){
@@ -1928,6 +2086,554 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
       $("qrHint").textContent = "Ini contoh hasilnya. Isi link atau teksmu, lalu klik “Buat kodenya” — itu memakai jatah coba gratis QR Code 1x kamu, dan hasilnya bisa kamu unduh sekali.";
     }
   }
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var MODEL_URL  = "https://huggingface.co/Xenova/modnet/resolve/main/onnx/model.onnx";
+  var MODEL_LITE = "https://huggingface.co/Xenova/modnet/resolve/main/onnx/model_quantized.onnx";
+  var ORT_DIST  = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
+  var MAX_BYTES = 25 * 1024 * 1024;
+  var MAX_SIDE  = 2048;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var statusEl = $("hb-status"), bar = $("hb-bar"), barFill = $("hb-barFill");
+  var origCanvas = null;   // foto asli (sudah dibatasi 2048px)
+  var cutoutCanvas = null; // foto dengan alpha dari model
+  var bg = "";
+  var sessionPromise = null;
+  var fileBase = "foto";
+  var readyFile = null;    // File PNG siap dibagikan (dibuat duluan agar share tetap dalam gestur ketuk)
+  var saveSeq = 0;
+  var saveTimer = null;
+
+  function setStatus(msg, kind){
+    statusEl.textContent = msg || "";
+    statusEl.className = kind || "";
+  }
+  function setProgress(pct){ // null = sembunyikan
+    if (pct === null){ bar.className = "bar"; barFill.style.width = "0"; return; }
+    bar.className = "bar on";
+    barFill.style.width = Math.max(0, Math.min(100, pct)) + "%";
+  }
+
+  /* ---------- pilih foto ---------- */
+  function withTimeout(promise, ms){
+    return new Promise(function(resolve, reject){
+      var done = false;
+      var timer = setTimeout(function(){
+        if (!done){ done = true; reject(new Error("decode-timeout")); }
+      }, ms);
+      promise.then(function(v){
+        if (!done){ done = true; clearTimeout(timer); resolve(v); }
+      }, function(e){
+        if (!done){ done = true; clearTimeout(timer); reject(e); }
+      });
+    });
+  }
+  function loadViaImg(src){
+    return withTimeout(new Promise(function(resolve, reject){
+      var img = new Image();
+      img.onload = function(){ resolve(img); };
+      img.onerror = function(){ reject(new Error("decode-img")); };
+      img.src = src;
+    }), 15000);
+  }
+  function readDataUrl(file){
+    return withTimeout(new Promise(function(resolve, reject){
+      var reader = new FileReader();
+      reader.onload = function(){ resolve(reader.result); };
+      reader.onerror = function(){ reject(new Error("decode-reader")); };
+      reader.readAsDataURL(file);
+    }), 20000);
+  }
+  function decode(file, dataUrl){
+    var attempts = [];
+    if (dataUrl){
+      attempts.push(function(){ return loadViaImg(dataUrl); });
+    }
+    if (window.createImageBitmap){
+      attempts.push(function(){
+        return withTimeout(createImageBitmap(file, { imageOrientation: "from-image" }), 10000);
+      });
+      attempts.push(function(){
+        return withTimeout(createImageBitmap(file), 10000);
+      });
+    }
+    attempts.push(function(){
+      var url = URL.createObjectURL(file);
+      return loadViaImg(url).then(function(img){
+        img._objectUrl = url;
+        return img;
+      }, function(e){ URL.revokeObjectURL(url); throw e; });
+    });
+    var chain = Promise.reject(new Error("decode"));
+    attempts.forEach(function(fn){
+      chain = chain.catch(fn);
+    });
+    return chain;
+  }
+
+  function handleFile(file){
+    if (!file) return;
+    if (file.type && file.type.indexOf("image/") !== 0){
+      setStatus("File itu bukan foto. Pilih file JPG, PNG, atau WebP ya.", "err");
+      $("hb-file").value = "";
+      return;
+    }
+    if (file.size > MAX_BYTES){
+      setStatus("Foto terlalu besar (" + (file.size/1048576).toFixed(1) +
+        " MB). Batasnya 25 MB — kompres dulu fotonya, lalu coba lagi.", "err");
+      $("hb-file").value = "";
+      return;
+    }
+    fileBase = (file.name || "foto").replace(/\.[^.]+$/, "") || "foto";
+    origCanvas = null;
+    cutoutCanvas = null;
+    setStatus("Foto dipilih, membaca…");
+    var img = $("hb-origImg");
+    readDataUrl(file).catch(function(){ return null; }).then(function(dataUrl){
+      if (dataUrl){
+        img.src = dataUrl;
+        img.hidden = false;
+        $("hb-origEmpty").hidden = true;
+      }
+      return decode(file, dataUrl);
+    }).then(function(bmp){
+      var w = bmp.naturalWidth || bmp.width, h = bmp.naturalHeight || bmp.height;
+      if (!w || !h) throw new Error("ukuran foto tidak terbaca");
+      var scale = Math.min(1, MAX_SIDE / Math.max(w, h));
+      origCanvas = document.createElement("canvas");
+      origCanvas.width  = Math.max(1, Math.round(w * scale));
+      origCanvas.height = Math.max(1, Math.round(h * scale));
+      origCanvas.getContext("2d").drawImage(bmp, 0, 0, origCanvas.width, origCanvas.height);
+      if (bmp.close) bmp.close();
+      if (bmp._objectUrl) URL.revokeObjectURL(bmp._objectUrl);
+
+      try { img.src = origCanvas.toDataURL("image/jpeg", 0.92); } catch (e) {}
+      img.hidden = false;
+      $("hb-origEmpty").hidden = true;
+      $("hb-hasil").hidden = true;
+      $("hb-resultEmpty").hidden = false;
+      $("hb-savebox").hidden = true;
+      $("hb-hasilImg").removeAttribute("src");
+      readyFile = null;
+      $("hb-bgrow").hidden = true;
+      $("hb-editrow").hidden = true;
+      resetBrushMode();
+      $("hb-unduh").disabled = true;
+      $("hb-proses").disabled = false;
+      $("hb-ganti").hidden = false;
+      $("hb-dropBig").textContent = "Ketuk buat ganti foto";
+      setStatus("Foto siap (" + origCanvas.width + "×" + origCanvas.height +
+        " px). Ketuk tombol Hapus Background.");
+      $("hb-origFrame").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }).catch(function(e){
+      setStatus("Foto tidak bisa dibaca browser (" +
+        (e && e.message ? e.message : e) + "). Coba foto JPG/PNG lain " +
+        "(foto HEIC dari iPhone kadang tidak terbaca).", "err");
+      statusEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    }).then(function(){
+      $("hb-file").value = "";
+    });
+  }
+
+  $("hb-file").addEventListener("change", function(e){
+    if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+  });
+  var drop = $("hb-drop");
+  drop.addEventListener("keydown", function(e){
+    if (e.key === "Enter" || e.key === " "){ e.preventDefault(); $("hb-file").click(); }
+  });
+  document.addEventListener("paste", function(e){
+    if (!document.getElementById("panel-hapus-background").classList.contains("active")) return;
+    var items = e.clipboardData && e.clipboardData.files;
+    if (items && items.length) handleFile(items[0]);
+  });
+  ["dragenter","dragover"].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); });
+  });
+  ["dragleave","drop"].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("over"); });
+  });
+  drop.addEventListener("drop", function(e){
+    if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+  });
+
+  /* ---------- model ---------- */
+  function fetchModel(url, fallbackSize){
+    return fetch(url).then(function(res){
+      if (!res.ok) throw new Error("unduh model gagal (" + res.status + ")");
+      var total = Number(res.headers.get("content-length")) || fallbackSize;
+      if (!res.body || !res.body.getReader) return res.arrayBuffer();
+      var reader = res.body.getReader();
+      var chunks = [], got = 0;
+      function pump(){
+        return reader.read().then(function(r){
+          if (r.done){
+            var buf = new Uint8Array(got), off = 0;
+            chunks.forEach(function(c){ buf.set(c, off); off += c.length; });
+            return buf.buffer;
+          }
+          chunks.push(r.value); got += r.value.length;
+          setProgress(got / total * 100);
+          setStatus("Mengunduh model AI… " + (got/1048576).toFixed(1) + " / " +
+            (total/1048576).toFixed(1) + " MB (sekali saja, setelah ini tersimpan)");
+          return pump();
+        });
+      }
+      return pump();
+    });
+  }
+
+  function createSession(url, fallbackSize){
+    return fetchModel(url, fallbackSize).then(function(buf){
+      setStatus("Menyiapkan model AI…");
+      setProgress(null);
+      return ort.InferenceSession.create(buf, {
+        executionProviders: ["wasm"],
+        graphOptimizationLevel: "all"
+      });
+    });
+  }
+
+  var ortPromise = null;
+  function loadOrt(){
+    if (typeof ort !== "undefined") return Promise.resolve();
+    if (ortPromise) return ortPromise;
+    ortPromise = new Promise(function(resolve, reject){
+      var s = document.createElement("script");
+      s.src = ORT_DIST + "ort.min.js";
+      s.onload = function(){ resolve(); };
+      s.onerror = function(){
+        ortPromise = null;
+        reject(new Error("Mesin AI gagal dimuat. Cek koneksi internet, lalu ketuk Hapus Background lagi."));
+      };
+      document.head.appendChild(s);
+    });
+    return ortPromise;
+  }
+
+  var usingLite = false;
+  function loadSession(){
+    if (sessionPromise) return sessionPromise;
+    sessionPromise = loadOrt().then(function(){
+      ort.env.wasm.wasmPaths = ORT_DIST;
+      ort.env.wasm.numThreads = 1;
+      return createSession(MODEL_URL, 25888640)
+        .catch(function(){ return createSession(MODEL_URL, 25888640); })
+        .catch(function(){
+          usingLite = true;
+          setStatus("Model penuh gagal dimuat, pakai model ringan…");
+          return createSession(MODEL_LITE, 6632188);
+        });
+    });
+    sessionPromise.catch(function(){ sessionPromise = null; });
+    return sessionPromise;
+  }
+
+  function loadLiteSession(){
+    sessionPromise = createSession(MODEL_LITE, 6632188);
+    sessionPromise.catch(function(){ sessionPromise = null; });
+    usingLite = true;
+    return sessionPromise;
+  }
+
+  /* ---------- proses ---------- */
+  function runModel(session, maxInput){
+    var ow = origCanvas.width, oh = origCanvas.height;
+    // Input model: sisi pendek 512 (versi yang hasilnya rapi di HP).
+    // Jangan dinaikkan ke 768 — versi itu sudah dicoba dan hasilnya kacau.
+    // Angka 768 di jalur model ringan hanya batas sisi panjang saat HP
+    // kehabisan memori, bukan ukuran sisi pendek.
+    var cap = maxInput || 1024;
+    var scale = Math.min(512 / Math.min(ow, oh), cap / Math.max(ow, oh), 1);
+    var mw = Math.max(32, Math.round(ow * scale / 32) * 32);
+    var mh = Math.max(32, Math.round(oh * scale / 32) * 32);
+
+    var small = document.createElement("canvas");
+    small.width = mw; small.height = mh;
+    var sctx = small.getContext("2d", { willReadFrequently: true });
+    sctx.imageSmoothingEnabled = true;
+    sctx.imageSmoothingQuality = "high";
+    sctx.drawImage(origCanvas, 0, 0, mw, mh);
+    var px = sctx.getImageData(0, 0, mw, mh).data;
+
+    var n = mw * mh;
+    var data = new Float32Array(3 * n);
+    for (var i = 0; i < n; i++){
+      data[i]         = px[i*4]   / 127.5 - 1;
+      data[n + i]     = px[i*4+1] / 127.5 - 1;
+      data[2*n + i]   = px[i*4+2] / 127.5 - 1;
+    }
+    var tensor = new ort.Tensor("float32", data, [1, 3, mh, mw]);
+    return session.run({ input: tensor }).then(function(out){
+      var matte = refineMatte(out.output.data, mw, mh);
+      var matteCanvas = document.createElement("canvas");
+      matteCanvas.width = mw; matteCanvas.height = mh;
+      var mctx = matteCanvas.getContext("2d");
+      var imgData = mctx.createImageData(mw, mh);
+      for (var j = 0; j < n; j++){
+        var a = matte[j];
+        imgData.data[j*4] = 255; imgData.data[j*4+1] = 255; imgData.data[j*4+2] = 255;
+        imgData.data[j*4+3] = Math.round(Math.max(0, Math.min(1, a)) * 255);
+      }
+      mctx.putImageData(imgData, 0, 0);
+
+      cutoutCanvas = document.createElement("canvas");
+      cutoutCanvas.width = ow; cutoutCanvas.height = oh;
+      var cctx = cutoutCanvas.getContext("2d");
+      cctx.drawImage(origCanvas, 0, 0);
+      cctx.globalCompositeOperation = "destination-in";
+      cctx.imageSmoothingEnabled = true;
+      cctx.imageSmoothingQuality = "high";
+      cctx.drawImage(matteCanvas, 0, 0, ow, oh);
+    });
+  }
+
+  function refineMatte(src, w, h){
+    var n = w * h, a = new Float32Array(n);
+    for (var i = 0; i < n; i++){
+      // Ambang bawah diturunkan & kurva gamma diperlembut (0.75) agar rambut gelap tidak ikut terpotong
+      var v = (src[i] - 0.01) / 0.99;
+      a[i] = v <= 0 ? 0 : (v >= 1 ? 1 : Math.pow(v, 0.75));
+    }
+    return a;
+  }
+
+  function render(){
+    if (!cutoutCanvas) return;
+    var c = $("hb-hasil"), ctx = c.getContext("2d");
+    // Jangan resize canvas tiap usapan kuas — di HP itu bikin kuas patah-patah.
+    if (c.width !== cutoutCanvas.width) c.width = cutoutCanvas.width;
+    if (c.height !== cutoutCanvas.height) c.height = cutoutCanvas.height;
+    ctx.clearRect(0, 0, c.width, c.height);
+    if (bg){ ctx.fillStyle = bg; ctx.fillRect(0, 0, c.width, c.height); }
+    ctx.drawImage(cutoutCanvas, 0, 0);
+    c.hidden = false;
+    $("hb-resultEmpty").hidden = true;
+    scheduleSaveImage();
+  }
+
+  /* Gambar hasil sebagai <img> (tekan lama buat simpan) + File PNG siap
+     share. Diperbarui setelah proses, ganti background, dan usapan kuas
+     selesai — render() menjadwalkannya dengan jeda singkat supaya usapan
+     kuas tidak patah-patah. Unduhan anchor blob diblokir frame Muse,
+     jadi dua jalur ini yang utama. */
+  function scheduleSaveImage(){
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(updateSaveImage, 450);
+  }
+  function updateSaveImage(){
+    var c = $("hb-hasil");
+    if (c.hidden || !cutoutCanvas) return;
+    ++saveSeq;
+    var name = fileBase + "-tanpa-background.png";
+    try {
+      var dataUrl = c.toDataURL("image/png");
+      $("hb-hasilImg").src = dataUrl;
+      $("hb-savebox").hidden = false;
+      // File dibuat sinkron dari data URL yang sama, jadi saat tombol
+      // Simpan diketuk file-nya selalu versi terbaru (termasuk kuas).
+      var bin = atob(dataUrl.split(",")[1]);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      readyFile = new File([bytes], name, { type: "image/png" });
+    } catch (e) { readyFile = null; }
+  }
+
+  $("hb-proses").addEventListener("click", function(){
+    if (!origCanvas){
+      setStatus("Pilih fotonya dulu ya — ketuk kotak di atas.");
+      drop.scrollIntoView({ behavior: "smooth", block: "center" });
+      $("hb-file").click();
+      return;
+    }
+    $("hb-proses").disabled = true;
+    $("hb-unduh").disabled = true;
+    setStatus("Menyiapkan…");
+    loadSession()
+      .then(function(session){
+        setStatus("Memproses foto, merapikan tepi rambut…");
+        setProgress(null);
+        return new Promise(function(r){ setTimeout(r, 30); })
+          .then(function(){ return runModel(session); })
+          .catch(function(e){
+            if (usingLite) throw e;
+            setStatus("Model penuh terlalu berat buat HP ini, coba model ringan…");
+            return loadLiteSession().then(function(lite){
+              return runModel(lite, 768);
+            });
+          });
+      })
+      .then(function(){
+        resetBrushMode();
+        render();
+        $("hb-bgrow").hidden = false;
+        $("hb-editrow").hidden = false;
+        $("hb-unduh").disabled = false;
+        if (window.__woktoolsHbSukses) window.__woktoolsHbSukses();
+        setStatus("Beres! Kalau ada rambut kepotong, pakai kuas Pulihkan, lalu ketuk Simpan PNG.", "ok");
+        $("hb-hasil").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      })
+      .catch(function(e){
+        setProgress(null);
+        setStatus("Gagal memproses: " + (e && e.message ? e.message : e) +
+          " Cek koneksi internet lalu ketuk Hapus Background lagi, " +
+          "atau pakai foto yang lebih kecil.", "err");
+        statusEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      })
+      .then(function(){ $("hb-proses").disabled = false; });
+  });
+
+  /* ---------- kuas pulihkan / hapus ---------- */
+  var brushMode = "none"; // none | restore | erase
+  var isDrawing = false;
+  var cHasil = $("hb-hasil");
+
+  function setBrushMode(mode, btn){
+    brushMode = mode;
+    ["hb-modeNone","hb-modeRestore","hb-modeErase"].forEach(function(id){
+      $(id).setAttribute("aria-pressed", $(id) === btn ? "true" : "false");
+    });
+    cHasil.style.touchAction = (mode === "none") ? "auto" : "none";
+  }
+  $("hb-modeNone").addEventListener("click", function(){ setBrushMode("none", this); });
+  $("hb-modeRestore").addEventListener("click", function(){ setBrushMode("restore", this); });
+  $("hb-modeErase").addEventListener("click", function(){ setBrushMode("erase", this); });
+
+  var lastPoint = null;
+  function resetBrushMode(){
+    isDrawing = false;
+    lastPoint = null;
+    setBrushMode("none", $("hb-modeNone"));
+  }
+
+  function stamp(x, y, r){
+    var cctx = cutoutCanvas.getContext("2d");
+    cctx.save();
+    if (brushMode === "erase"){
+      cctx.globalCompositeOperation = "destination-out";
+      cctx.beginPath();
+      cctx.arc(x, y, r, 0, Math.PI * 2);
+      cctx.fill();
+    } else if (brushMode === "restore"){
+      cctx.beginPath();
+      cctx.arc(x, y, r, 0, Math.PI * 2);
+      cctx.clip();
+      cctx.globalCompositeOperation = "source-over";
+      cctx.drawImage(origCanvas, 0, 0);
+    }
+    cctx.restore();
+  }
+
+  function paintAt(clientX, clientY){
+    if (brushMode === "none" || !cutoutCanvas || !origCanvas) return;
+    var rect = cHasil.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    var scaleX = cutoutCanvas.width / rect.width;
+    var scaleY = cutoutCanvas.height / rect.height;
+    var x = (clientX - rect.left) * scaleX;
+    var y = (clientY - rect.top) * scaleY;
+    var r = Number($("hb-brushSize").value) * scaleX;
+
+    // Usapan jari cepat jangan sampai putus-putus: isi titik di antara
+    // posisi terakhir dan posisi sekarang.
+    if (lastPoint){
+      var dx = x - lastPoint.x, dy = y - lastPoint.y;
+      var dist = Math.sqrt(dx*dx + dy*dy);
+      var steps = Math.max(1, Math.floor(dist / Math.max(2, r / 3)));
+      for (var i = 1; i <= steps; i++){
+        stamp(lastPoint.x + dx * i / steps, lastPoint.y + dy * i / steps, r);
+      }
+    } else {
+      stamp(x, y, r);
+    }
+    lastPoint = { x: x, y: y };
+    render();
+  }
+
+  cHasil.addEventListener("pointerdown", function(e){
+    if (brushMode === "none") return;
+    e.preventDefault();
+    isDrawing = true;
+    lastPoint = null;
+    if (cHasil.setPointerCapture){
+      try { cHasil.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    paintAt(e.clientX, e.clientY);
+  });
+  cHasil.addEventListener("pointermove", function(e){
+    if (!isDrawing) return;
+    e.preventDefault();
+    paintAt(e.clientX, e.clientY);
+  });
+  function stopDrawing(){ isDrawing = false; lastPoint = null; }
+  cHasil.addEventListener("pointerup", stopDrawing);
+  cHasil.addEventListener("pointercancel", stopDrawing);
+  window.addEventListener("pointerup", stopDrawing);
+
+  /* ---------- background & unduh ---------- */
+  var swatches = document.querySelectorAll(".swatch[data-bg]");
+  swatches.forEach(function(b){
+    b.addEventListener("click", function(){
+      bg = b.getAttribute("data-bg");
+      swatches.forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      render();
+    });
+  });
+  $("hb-customColor").addEventListener("input", function(e){
+    bg = e.target.value;
+    swatches.forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+    render();
+  });
+
+  function anchorDownload(){
+    var c = $("hb-hasil");
+    var name = fileBase + "-tanpa-background.png";
+    function save(href){
+      var a = document.createElement("a");
+      a.download = name; a.href = href;
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+    if (readyFile){
+      var url = URL.createObjectURL(readyFile);
+      save(url);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    } else {
+      save(c.toDataURL("image/png"));
+    }
+    setStatus("Kalau unduhannya tidak muncul, tekan lama gambar di bagian " +
+      "Simpan hasil di bawah, lalu pilih Simpan gambar.");
+    $("hb-savebox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  $("hb-unduh").addEventListener("click", function(){
+    var c = $("hb-hasil");
+    if (c.hidden) return;
+    if (saveTimer){ clearTimeout(saveTimer); saveTimer = null; }
+    updateSaveImage();
+    // Jalur utama di HP: share sheet Android (simpan ke File/Foto).
+    // readyFile sudah dibuat duluan supaya share tetap dalam gestur ketuk.
+    if (readyFile && navigator.canShare && navigator.share &&
+        navigator.canShare({ files: [readyFile] })){
+      navigator.share({ files: [readyFile], title: readyFile.name })
+        .then(function(){
+          setStatus("Menu simpan dibuka — pilih tempat simpan PNG-nya ya.", "ok");
+        })
+        .catch(function(e){
+          if (e && e.name === "AbortError"){
+            setStatus("Simpan dibatalkan. Ketuk Simpan PNG lagi, atau tekan " +
+              "lama gambar di bagian Simpan hasil.");
+          } else {
+            anchorDownload();
+          }
+        });
+      return;
+    }
+    anchorDownload();
+  });
 })();
 </script>
 </body>
