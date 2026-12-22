@@ -243,6 +243,7 @@
   #panel-hapus-background .hb-empty{color:var(--muted);font-size:14px;padding:36px 16px;text-align:center;line-height:1.6}
   #hb-hasil{-webkit-touch-callout:none}
   #panel-hapus-background .hb-savebox{margin-top:20px}
+  #panel-hapus-background button.hb-save-big{display:block;width:100%;margin-top:14px;font:inherit;font-weight:800;font-size:18px;border-radius:14px;border:none;background:var(--yellow);color:#171410;padding:18px;min-height:60px;cursor:pointer}
   #panel-hapus-background .hb-savebox .hb-hint{font-size:14px;color:var(--muted);line-height:1.6;margin:8px 2px 0}
   #hb-hasilImg{-webkit-touch-callout:default}
   #panel-hapus-background [hidden]{display:none !important}
@@ -910,7 +911,7 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
         <!-- PANEL HAPUS BACKGROUND -->
         <div class="panel" id="panel-hapus-background">
           <h3>Hapus Background Foto — gratis coba 1 foto</h3>
-          <p class="sub">Pilih foto, background-nya hilang, lalu simpan sebagai PNG transparan — atau ganti background merah / biru / putih buat pas foto. Foto diproses langsung di perangkat kamu, tidak dikirim ke server. Gratis 1 foto, sesudah itu terkunci — buka dengan beli satuan Rp29.000, paket Borong, atau Langganan.</p>
+          <p class="sub">Pilih foto, background-nya hilang, lalu simpan sebagai PNG transparan — atau ganti background merah / biru / putih buat pas foto. Foto diproses langsung di perangkat kamu, tidak dikirim ke server. Gratis 1 foto — rapikan dulu sepuasnya, tapi begitu hasil gratisnya kamu download, panel langsung terkunci dan wajib bayar untuk lanjut: beli satuan Rp29.000, paket Borong, atau Langganan.</p>
   <div class="hb-card">
     <input type="file" id="hb-file" class="hb-file-hidden" accept="image/*">
     <label class="hb-drop" id="hb-drop" for="hb-file" tabindex="0" aria-label="Pilih foto">
@@ -928,7 +929,7 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
 
     <div class="hb-actions">
       <button type="button" class="hb-primary" id="hb-proses">Hapus Background</button>
-      <button type="button" id="hb-unduh" disabled>Simpan PNG</button>
+      <button type="button" id="hb-unduh" disabled>Download PNG</button>
       <label class="hb-btn-label" id="hb-ganti" for="hb-file" hidden>Ganti Foto</label>
     </div>
 
@@ -975,9 +976,10 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
       <div class="hb-frame">
         <img id="hb-hasilImg" alt="Hasil hapus background, tekan lama untuk menyimpan">
       </div>
-      <p class="hb-hint">Ketuk <b>Simpan PNG</b> di atas, lalu pilih simpan ke File / Foto.
-      Kalau menu simpan tidak muncul, <b>tekan lama gambar ini</b> lalu pilih
-      <b>Simpan gambar</b> / <b>Unduh gambar</b>.</p>
+      <button type="button" class="hb-save-big" id="hb-unduh2" disabled>Download PNG</button>
+      <p class="hb-hint">Rapikan kuas / ganti latar dulu sebelum download ya — gratisnya cuma
+      <b>1 foto</b>. Ketuk <b>Download PNG</b>, file langsung tersimpan di folder unduhan,
+      dan sesudah itu panel <b>langsung terkunci, wajib bayar</b> untuk pakai lagi.</p>
     </figure>
   </div>
 
@@ -1075,7 +1077,7 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
       <div class="faq">
         <details>
           <summary>Coba gratisnya alat apa saja, berapa kali?<span class="plus">+</span></summary>
-          <p class="a">Yang bisa dicoba gratis: QR Code &amp; Barcode satu kali per pengunjung, dan Hapus Background satu foto per pengunjung. Jatah QR terpakai saat kamu klik “Buat kodenya”, dan hasilnya tetap bisa kamu unduh sekali; jatah Hapus Background terhitung setelah 1 foto berhasil diproses. Sesudah jatahnya habis, alat itu ikut terkunci. Invoice, CV, Kompres Gambar, Hitung Gaji, dan Hitung Ongkir terkunci sejak awal dan tidak bisa dicoba gratis — beli alatnya, borong semua, atau langganan untuk membukanya.</p>
+          <p class="a">Yang bisa dicoba gratis: QR Code &amp; Barcode satu kali per pengunjung, dan Hapus Background satu foto per pengunjung. Jatah QR terpakai saat kamu klik “Buat kodenya”, dan hasilnya tetap bisa kamu unduh sekali; jatah Hapus Background terhitung setelah 1 foto berhasil diproses, dan begitu hasil gratisnya di-download panelnya langsung terkunci — wajib bayar untuk lanjut. Sesudah jatahnya habis, alat itu ikut terkunci. Invoice, CV, Kompres Gambar, Hitung Gaji, dan Hitung Ongkir terkunci sejak awal dan tidak bisa dicoba gratis — beli alatnya, borong semua, atau langganan untuk membukanya.</p>
         </details>
         <details>
           <summary>Sudah bayar, gimana cara membuka alatnya?<span class="plus">+</span></summary>
@@ -1412,7 +1414,7 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
   var SUB_DAYS = 30;
   var HB_TRIAL_KEY = "woktools:coba-gratis-hapus-background-terpakai";
   var hbTrialUsed = false;
-  var hbGrace = false; /* hasil foto gratis masih bisa dirapikan & disimpan di sesi ini */
+  var hbGrace = false; /* hasil foto gratis bisa dirapikan sebelum download; sesudah download langsung terkunci */
   try { hbTrialUsed = localStorage.getItem(HB_TRIAL_KEY) === "1"; } catch(e) { hbTrialUsed = false; }
   var trialUsed = false;
   var qrGrace = false; /* hasil QR/barcode dari jatah coba masih bisa diunduh di layar kunci */
@@ -1482,10 +1484,22 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
   window.__woktoolsHbSukses = function(){
     if (isOwned("hapus-background") || hbTrialUsed) return;
     hbTrialUsed = true;
-    hbGrace = true; /* jangan kunci di tengah jalan: hasil gratis tetap bisa disimpan */
+    hbGrace = true; /* boleh rapikan/ganti latar dulu; kunci langsung setelah download */
     try { localStorage.setItem(HB_TRIAL_KEY, "1"); } catch(e) {}
     updateTrialBadge();
     updateOwnedUI();
+  };
+  /* Dipanggil panel hanya setelah Download PNG hasil foto gratis berhasil.
+     Pengguna yang sudah beli satuan/Borong/Langganan tidak pernah dikunci. */
+  window.__woktoolsHbDownloaded = function(){
+    if (isOwned("hapus-background")) return;
+    if (!hbTrialUsed || !hbGrace) return;
+    hbGrace = false; /* tidak ada grace setelah download: wajib bayar untuk lanjut */
+    currentTab = "hapus-background";
+    refreshLock();
+    var lock = document.querySelector(".trial-lock");
+    if (lock) lock.scrollIntoView({ behavior: "smooth", block: "center" });
+    toast("Download selesai — jatah gratis 1 foto habis, panel terkunci. Beli Rp29.000 / Borong / Langganan buat lanjut \u{1F512}");
   };
   function updateTrialBadge(){
     var b = $("trialBadge");
@@ -2222,7 +2236,7 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
       $("hb-bgrow").hidden = true;
       $("hb-editrow").hidden = true;
       resetBrushMode();
-      $("hb-unduh").disabled = true;
+      $("hb-unduh").disabled = true; $("hb-unduh2").disabled = true;
       $("hb-proses").disabled = false;
       $("hb-ganti").hidden = false;
       $("hb-dropBig").textContent = "Ketuk buat ganti foto";
@@ -2451,7 +2465,7 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
       return;
     }
     $("hb-proses").disabled = true;
-    $("hb-unduh").disabled = true;
+    $("hb-unduh").disabled = true; $("hb-unduh2").disabled = true;
     setStatus("Menyiapkan…");
     loadSession()
       .then(function(session){
@@ -2472,9 +2486,9 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
         render();
         $("hb-bgrow").hidden = false;
         $("hb-editrow").hidden = false;
-        $("hb-unduh").disabled = false;
+        $("hb-unduh").disabled = false; $("hb-unduh2").disabled = false;
         if (window.__woktoolsHbSukses) window.__woktoolsHbSukses();
-        setStatus("Beres! Kalau ada rambut kepotong, pakai kuas Pulihkan, lalu ketuk Simpan PNG.", "ok");
+        setStatus("Beres! Rapikan dulu pakai kuas Pulihkan / ganti latar — gratis cuma 1 foto, setelah Download PNG panel langsung terkunci wajib bayar.", "ok");
         $("hb-hasil").scrollIntoView({ behavior: "smooth", block: "nearest" });
       })
       .catch(function(e){
@@ -2609,31 +2623,42 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
     $("hb-savebox").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
-  $("hb-unduh").addEventListener("click", function(){
+  function simpanPng(){
     var c = $("hb-hasil");
     if (c.hidden) return;
     if (saveTimer){ clearTimeout(saveTimer); saveTimer = null; }
     updateSaveImage();
-    // Jalur utama di HP: share sheet Android (simpan ke File/Foto).
-    // readyFile sudah dibuat duluan supaya share tetap dalam gestur ketuk.
+    // Jalur utama: unduh langsung lewat blob URL + a[download].
+    // readyFile sudah versi terbaru (termasuk kuas + latar pilihan).
+    try {
+      anchorDownload();
+      setStatus("Mengunduh PNG — cek folder unduhan HP kamu ya.", "ok");
+      /* Download berhasil terpicu: pengguna gratis langsung dikunci wajib bayar.
+         Jeda singkat supaya unduhan browser mulai dulu. */
+      if (window.__woktoolsHbDownloaded){
+        setTimeout(window.__woktoolsHbDownloaded, 800);
+      }
+      return;
+    } catch (e) { /* unduhan langsung gagal, coba share sheet */ }
+    // Fallback: share sheet Android (simpan ke File/Foto).
     if (readyFile && navigator.canShare && navigator.share &&
         navigator.canShare({ files: [readyFile] })){
       navigator.share({ files: [readyFile], title: readyFile.name })
         .then(function(){
-          setStatus("Menu simpan dibuka — pilih tempat simpan PNG-nya ya.", "ok");
+          setStatus("PNG tersimpan — cek folder unduhan / galeri kamu ya.", "ok");
+          if (window.__woktoolsHbDownloaded) window.__woktoolsHbDownloaded();
         })
         .catch(function(e){
-          if (e && e.name === "AbortError"){
-            setStatus("Simpan dibatalkan. Ketuk Simpan PNG lagi, atau tekan " +
-              "lama gambar di bagian Simpan hasil.");
-          } else {
-            anchorDownload();
-          }
+          setStatus("Download dibatalkan. Ketuk Download PNG lagi, atau " +
+            "tekan lama gambar di bagian Simpan hasil.");
         });
       return;
     }
-    anchorDownload();
-  });
+    setStatus("Download gagal. Tekan lama gambar di bagian Simpan hasil, " +
+      "lalu pilih Simpan gambar.", "err");
+  }
+  $("hb-unduh").addEventListener("click", simpanPng);
+  $("hb-unduh2").addEventListener("click", simpanPng);
 })();
 </script>
 </body>
