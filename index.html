@@ -245,6 +245,8 @@
   #panel-hapus-background .hb-savebox{margin-top:20px}
   #panel-hapus-background button.hb-save-big{display:block;width:100%;margin-top:14px;font:inherit;font-weight:800;font-size:18px;border-radius:14px;border:none;background:var(--yellow);color:#171410;padding:18px;min-height:60px;cursor:pointer}
   #panel-hapus-background .hb-savebox .hb-hint{font-size:14px;color:var(--muted);line-height:1.6;margin:8px 2px 0}
+  #panel-hapus-background .hb-warn{display:block;margin:12px 0 0;padding:12px 14px;border:2px solid #b3261e;border-radius:14px;background:#fff3f2;color:#7a1a14;font-size:15px;font-weight:700;line-height:1.55}
+  #panel-hapus-background .hb-warn[hidden]{display:none}
   #hb-hasilImg{-webkit-touch-callout:default}
   #panel-hapus-background [hidden]{display:none !important}
   .panel{padding:30px;display:none}
@@ -976,6 +978,7 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
       <div class="hb-frame">
         <img id="hb-hasilImg" alt="Hasil hapus background, tekan lama untuk menyimpan">
       </div>
+      <p class="hb-warn" id="hb-warn" hidden>⚠️ Jatah gratis 1 foto sudah terpakai. Download hasilmu sekarang — kalau halaman ditutup sebelum download, hasil hilang dan panel terkunci wajib bayar.</p>
       <button type="button" class="hb-save-big" id="hb-unduh2" disabled>Download PNG</button>
       <p class="hb-hint">Rapikan kuas / ganti latar dulu sebelum download ya — gratisnya cuma
       <b>1 foto</b>. Ketuk <b>Download PNG</b>, file langsung tersimpan di folder unduhan,
@@ -1485,6 +1488,7 @@ Melayani pembayaran dan stok opname mingguan.</textarea>
     if (isOwned("hapus-background") || hbTrialUsed) return;
     hbTrialUsed = true;
     hbGrace = true; /* boleh rapikan/ganti latar dulu; kunci langsung setelah download */
+    var hbWarn = $("hb-warn"); if (hbWarn) hbWarn.hidden = false; /* peringatan hasil hilang bila ditutup sebelum download; pembeli tidak sampai sini */
     try { localStorage.setItem(HB_TRIAL_KEY, "1"); } catch(e) {}
     updateTrialBadge();
     updateOwnedUI();
